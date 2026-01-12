@@ -6,7 +6,6 @@ using System.Data.SqlClient;
 namespace Elektron_Ovoz_Berish
 {
 	/// <summary>
-	/// Description of KirishForm.
 	/// </summary>
 	public partial class KirishForm : Form
 	{
@@ -26,7 +25,7 @@ namespace Elektron_Ovoz_Berish
 		                     WHERE Login = @login AND Parol = @parol";
 		
 		    string adminLogin = "admin";
-		    string adminParol = "i.b.i-1.";
+		    string adminParol = "admin uchun maxsus parol qo'ying";
 		
 		    if (login == adminLogin && parol == adminParol)
 		    {

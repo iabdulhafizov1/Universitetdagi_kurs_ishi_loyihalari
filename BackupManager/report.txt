@@ -1,0 +1,3 @@
+Sana: 20251208_074656, Nomi: BackupManager, Turi: encrypted, Fayl: C:/Users/HP/Desktop\BackupManager_backup_20251208_074656_encrypted_protected_temp.zip.encrypted, Shifrlangan: Ha
+Sana: 20251209_134659, Nomi: BackupManager, Turi: encrypted, Fayl: C:/Users/HP/Desktop\BackupManager_backup_20251209_134659_encrypted_protected_temp.zip.encrypted, Shifrlangan: Ha
+Sana: 20251211_162548, Nomi: BackupManager, Turi: encrypted, Fayl: C:/Users/HP/Desktop\BackupManager_backup_20251211_162548_encrypted_protected_temp.zip.encrypted, Shifrlangan: Ha

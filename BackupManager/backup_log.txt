@@ -1,0 +1,13 @@
+[2025-12-08 07:46:56] [INFO] Jami 192 ta fayl topildi
+[2025-12-08 07:46:58] [INFO] Metadata yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251208_074656_encrypted_protected_temp.zip.encrypted.json
+[2025-12-08 07:46:58] [INFO] ✅ Zaxira muvaffaqiyatli yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251208_074656_encrypted_protected_temp.zip.encrypted
+[2025-12-08 07:49:30] [INFO] Zaxira ochilmoqda: C:/Users/HP/Desktop/BackupManager_backup_20251208_074656_encrypted_protected_temp.zip.encrypted
+[2025-12-08 07:49:31] [INFO] ✅ 196 ta fayl tiklandi
+[2025-12-09 13:46:59] [INFO] Jami 192 ta fayl topildi
+[2025-12-09 13:47:00] [INFO] Metadata yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251209_134659_encrypted_protected_temp.zip.encrypted.json
+[2025-12-09 13:47:00] [INFO] ✅ Zaxira muvaffaqiyatli yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251209_134659_encrypted_protected_temp.zip.encrypted
+[2025-12-09 13:47:55] [INFO] Zaxira ochilmoqda: C:/Users/HP/Desktop/BackupManager_backup_20251209_134659_encrypted_protected_temp.zip.encrypted
+[2025-12-09 13:47:56] [INFO] ✅ 193 ta fayl tiklandi
+[2025-12-11 16:25:48] [INFO] Jami 195 ta fayl topildi
+[2025-12-11 16:25:50] [INFO] Metadata yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251211_162548_encrypted_protected_temp.zip.encrypted.json
+[2025-12-11 16:25:50] [INFO] ✅ Zaxira muvaffaqiyatli yaratildi: C:/Users/HP/Desktop\BackupManager_backup_20251211_162548_encrypted_protected_temp.zip.encrypted

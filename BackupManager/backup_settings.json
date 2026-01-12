@@ -1,0 +1,8 @@
+{
+    "auto_backup_source": "C:/Users/HP/Desktop/BackupManager",
+    "auto_backup_dest": "C:/Users/HP/Desktop",
+    "auto_backup_encrypt": true,
+    "schedule_hour": "22",
+    "schedule_minute": "00",
+    "default_backup_folder": "C:\\Users\\HP\\Backups"
+}

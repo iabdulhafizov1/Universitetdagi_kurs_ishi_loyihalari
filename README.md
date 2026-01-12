@@ -1,1 +1,1 @@
-# Universitetdagi_kurs_ishi_loyihalari
+Bu reposiytory'da O'zbekiston respublikasi, Farg'ona davlat universiteti, "Kompyuter ilmlari va dasturlash texnologiyalari" yo'nalishi talabasining talabalik faoliyati davomida ma'lum bir fandagi mavzu asosida tayyorlagan kurs ishi loyihalari (dasturlari) joylangan.

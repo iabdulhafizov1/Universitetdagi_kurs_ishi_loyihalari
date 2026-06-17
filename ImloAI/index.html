@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImloAI — o'zbek imlo tekshiruvi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="logo" href="#">
+    <div class="logo-mark">I</div>
+    <span class="logo-name">Imlo<em>AI</em></span>
+  </a>
+  <div class="hdr-right">
+    <button class="hdr-tab active" id="tab-check" onclick="switchTab('check')">Tekshirish</button>
+    <button class="hdr-tab" id="tab-format" onclick="switchTab('format')">Shakllantirish</button>
+    <button class="hdr-tab" id="tab-dict" onclick="switchTab('dict')">Lug'at</button>
+    <button class="hdr-tab" id="tab-feedback" onclick="switchTab('feedback')">Fikr-mulohaza</button>
+  </div>
+</header>
+
+<div class="app-wrap">
+
+  <!-- ═══ CHECK TAB ═══ -->
+  <div class="tab-panel active" id="panel-check">
+    <div class="editor-shell">
+      <div class="ed-top">
+        <div class="ed-dots">
+          <div class="ed-dot" style="background:#FF5F57"></div>
+          <div class="ed-dot" style="background:#FEBC2E"></div>
+          <div class="ed-dot" style="background:#28C840"></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-4)">O'zbek tili · <span style="color:var(--accent);font-weight:500"></span></div>
+        <div class="ed-meta">
+          <span id="char-ctr">0 belgi</span>
+          <span id="word-ctr">0 so'z</span>
+        </div>
+      </div>
+
+      <div class="ed-wrap">
+        <div id="hl-layer" aria-hidden="true"></div>
+        <div class="ed-placeholder" id="placeholder">O'zbek tilida matn yozing…</div>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" rows="10"></textarea>
+      </div>
+
+      <div class="ed-bottom">
+        <button class="btn btn-primary" id="check-btn" onclick="runCheck()">
+          <div class="spin" id="spin"></div>
+          <span id="btn-lbl">Tekshirish</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="clearAll()">Tozalash</button>
+        <button class="btn btn-ghost btn-sm" onclick="captureSection('check')" title="Sahifani rasm sifatida nusxalash">📷 Nusxa olish</button>
+        <span style="font-size:11.5px;color:var(--ink-4);margin-left:4px" id="kbd-hint">
+        </span>
+      </div>
+
+      <div class="samples-row">
+        <div class="sample-lbl">Namunalar</div>
+        <div class="pills">
+          <button class="pill" onclick="loadSample('s1')">Imlo xatolari</button>
+          <button class="pill" onclick="loadSample('s2')">Grammatik xatolar</button>
+          <button class="pill" onclick="loadSample('s3')">Aralash xatolar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-wrap" id="results-wrap">
+      <div class="errors-shell">
+        <div class="errors-hdr">
+          <div class="errors-hdr-left">
+            Xatolar ro'yxati
+            <span class="err-badge zero" id="err-badge">0</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="fix-all-btn" style="display:none" onclick="fixAll()">Barchasini tuzatish</button>
+        </div>
+        <div class="errors-list" id="errors-list">
+          <div class="state-empty">
+            <div class="state-icon">✍️</div>
+            <div class="state-title">Matn kiritib, tekshiring</div>
+            <div class="state-sub">Xatolar shu yerda ko'rsatiladi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FORMAT TAB ═══ -->
+  <div class="tab-panel" id="panel-format">
+    <div class="fmt-shell">
+      <div class="fmt-top">Bo'shliq va tinish belgilarini tartibga solish</div>
+      <textarea class="fmt-ta" id="fmt-editor" placeholder="Shakllantiriladigan matn…"></textarea>
+      <div class="fmt-bar">
+        <button class="btn btn-primary" onclick="runFormat()">Shakllantirish</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('fmt-editor').value='';setFmtOut('','')">Tozalash</button>
+        <button class="btn btn-ghost btn-sm" onclick="captureSection('format')" title="Sahifani rasm sifatida nusxalash">📷 Nusxa olish</button>
+      </div>
+      <div class="fmt-out" id="fmt-out">Natija shu yerda paydo bo'ladi.</div>
+    </div>
+  </div>
+
+  <!-- ═══ DICT TAB ═══ -->
+  <div class="tab-panel" id="panel-dict">
+    <div class="dict-shell">
+      <div class="dict-row">
+        <input type="search" id="dict-input" placeholder="So'z qidirish… (masalan: bilim)" autocomplete="off"
+               onkeydown="if(event.key==='Enter')runDict()">
+        <button class="btn btn-primary" onclick="runDict()">Qidirish</button>
+        <button class="btn btn-ghost btn-sm" onclick="captureSection('dict')" title="Sahifani rasm sifatida nusxalash">📷 Nusxa olish</button>
+      </div>
+      <div class="dict-result" id="dict-result">O'zbek tilida so'z kiriting va qidiring.</div>
+    </div>
+  </div>
+
+  <!-- ═══ FEEDBACK TAB ═══ -->
+  <div class="tab-panel" id="panel-feedback">
+    <div class="fb-shell">
+      <div class="fb-top">Fikr-mulohaza qoldiring</div>
+      <div class="fb-body">
+        <p class="fb-intro">ImloAI yanada yaxshilanishiga yordam bering. Taklif, xato yoki savolingizni yuboring.</p>
+
+        <div class="fb-grid">
+          <div class="form-row">
+            <label for="fb-name">Ism <span class="fb-req">*</span></label>
+            <input type="text" id="fb-name" placeholder="Ismingiz" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="form-row">
+            <label for="fb-email">Gmail manzili <span class="fb-req">*</span></label>
+            <input type="email" id="fb-email" placeholder="example@gmail.com" autocomplete="off" maxlength="100" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="fb-type">Mulohaza turi</label>
+          <select id="fb-type" onchange="toggleFeedbackMode()">
+            <option value="taklif">Taklif</option>
+            <option value="xato">Xato bildirish</option>
+            <option value="savol">Savol</option>
+            <option value="boshqa">Boshqa</option>
+          </select>
+        </div>
+
+        <div class="form-row" id="fb-msg-row">
+          <label for="fb-message">Xabar <span class="fb-req">*</span></label>
+          <textarea id="fb-message" placeholder="O'z fikringizni shu yerda yozing…" rows="6" maxlength="5000"></textarea>
+          <div class="fb-counter"><span id="fb-char-ctr">0</span> / 5000</div>
+        </div>
+
+        <div class="form-row" id="fb-paste-row" style="display:none">
+          <label>Ekran nusxasi <span class="fb-req">*</span></label>
+          <div class="paste-area" id="fb-paste-area" tabindex="0">
+            <div class="paste-empty" id="fb-paste-empty">
+              <div class="paste-icon">📋</div>
+              <div class="paste-text">Bu yerga rasmni yopishtiring (Ctrl + V)</div>
+              <div class="paste-hint">Avval tegishli bo'limdan "Nusxa olish" tugmasini bosing, so'ng shu yerga yopishtiring</div>
+            </div>
+            <img class="paste-preview" id="fb-paste-preview" alt="Ekran nusxasi" style="display:none">
+            <button type="button" class="paste-remove" id="fb-paste-remove" style="display:none" onclick="clearPaste(event)" title="O'chirish">×</button>
+          </div>
+          <div class="fb-counter" id="fb-img-info">Xato turini tanladingiz — faqat ekran nusxasi yuboriladi</div>
+        </div>
+
+        <div class="fb-bar">
+          <button class="btn btn-primary" id="fb-btn" onclick="sendFeedback()">
+            <div class="spin" id="fb-spin"></div>
+            <span id="fb-btn-lbl">Yuborish</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="clearFeedback()">Tozalash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app-wrap -->
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

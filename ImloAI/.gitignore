@@ -1,0 +1,80 @@
+# ============================================
+# Environment Files (MUHIM - tokenlar shu yerda!)
+# ============================================
+.env
+.env.*
+!.env.example
+*.env
+
+# ============================================
+# PHP
+# ============================================
+*.log
+*.cache
+*.sqlite
+*.sqlite-journal
+composer.lock
+composer.phar
+vendor/
+
+# ============================================
+# IDE va Editor fayllari
+# ============================================
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# OS generated files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.tmp
+
+# ============================================
+# Project specific
+# ============================================
+# Cache va temporary fayllar
+cache/
+temp/
+tmp/
+logs/
+*.log
+
+# Backup fayllar
+*.bak
+*.backup
+*.old
+
+# Test fayllar
+test/
+tests/
+*.test.php
+
+# Session fayllar
+sess_*
+session_*
+
+# Uploaded fayllar (agar mavjud bo'lsa)
+uploads/
+uploads/*
+
+# ============================================
+# Security
+# ============================================
+# Hech qachon tokenni GitHub ga yuklamang!
+# .env.example faylni yarating va tokenni YANGI_TOKEN deb belgilang-e 
+# HuggingFace token fayli
+model_token.txt
+uz_words_lower.txt
+uz_words.txt
